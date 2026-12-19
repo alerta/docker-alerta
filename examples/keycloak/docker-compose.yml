@@ -20,7 +20,7 @@ services:
       - KEYCLOAK_URL=http://host.docker.internal:8080
       - KEYCLOAK_REALM=demo
       # - ALLOWED_OIDC_ROLES=devops
-      # - ALLOWED_EMAIL_DOMAINS=alerta.io,alerta.dev
+      # - ALLOWED_EMAIL_DOMAINS=alerta.io,example.com
       - OAUTH2_CLIENT_ID=alerta-webui
       - OAUTH2_CLIENT_SECRET=fa134126-222b-4fc3-a8dd-070a28f39e88
     restart: always
