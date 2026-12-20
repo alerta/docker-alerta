@@ -1,2 +1,3 @@
 DEBUG = {{ 'True' if env.DEBUG else 'False' }}
-SECRET = "{{ env.SECRET_KEY }}"
+{% if env.SECRET_KEY %}SECRET_KEY = {{ env.SECRET_KEY | tojson }}
+{% endif %}
