@@ -20,7 +20,7 @@ services:
       - db
     restart: always
   db:
-    image: postgres
+    image: postgres:17
     volumes:
       - ./pg-data:/var/lib/postgresql/data
     environment:

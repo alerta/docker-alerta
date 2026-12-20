@@ -17,7 +17,7 @@ services:
       # - PLUGINS=remote_ip,reject,heartbeat,blackout,normalise,enhance
     restart: always
   db:
-    image: postgres
+    image: postgres:17
     volumes:
       - ./pg-data:/var/lib/postgresql/data
     environment:

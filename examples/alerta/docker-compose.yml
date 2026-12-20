@@ -25,7 +25,7 @@ services:
       - ADMIN_KEY_MAXAGE=86400
     restart: always
   db:
-    image: postgres
+    image: postgres:17
     volumes:
       - ./pg-data:/var/lib/postgresql/data
     environment:
