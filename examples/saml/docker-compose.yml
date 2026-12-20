@@ -19,7 +19,7 @@ services:
       # SAML2 config not supported as environment variables, see config/alertad.conf
     restart: always
   db:
-    image: postgres
+    image: postgres:17
     volumes:
       - ./pg-data:/var/lib/postgresql/data
     environment:

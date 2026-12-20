@@ -52,7 +52,7 @@ services:
       - "traefik.http.middlewares.api-addprefix.addprefix.prefix=/api"
 
   db:
-    image: postgres
+    image: postgres:17
     volumes:
       - ./pg-data:/var/lib/postgresql/data
     environment:
