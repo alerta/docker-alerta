@@ -11,6 +11,15 @@ describe "web" do
       it "return HTML" do
         expect(Nokogiri::HTML.parse(result.body).title).to eq("Alerta")
       end
+      it "forbids framing" do
+        expect(result.headers[:x_frame_options]).to eq("DENY")
+      end
+      it "forbids MIME sniffing" do
+        expect(result.headers[:x_content_type_options]).to eq("nosniff")
+      end
+      it "sets a referrer policy" do
+        expect(result.headers[:referrer_policy]).to eq("strict-origin-when-cross-origin")
+      end
     end
   end
 end
