@@ -18,6 +18,7 @@ services:
       - DATABASE_URL=mongodb://db0:27017/monitoring?replicaSet=rs0
       - MONGO_INITDB_DATABASE=monitoring
       - AUTH_REQUIRED=True
+      - SECRET_KEY=${SECRET_KEY:?set SECRET_KEY to a long random value}
       - ADMIN_USERS=admin@alerta.io,devops@alerta.io
       - ADMIN_PASSWORD=${ADMIN_PASSWORD:?set ADMIN_PASSWORD to a strong password}
       - ADMIN_KEY=${ADMIN_KEY:-}  # optional; use a long random value
