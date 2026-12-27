@@ -20,8 +20,8 @@ services:
       - LOG_LEVEL=info  # debug,info,notice,warn,error,crit,alert,emerg
       - AUTH_REQUIRED=True  # FIXME should not have to declare this twice
       - ADMIN_USERS=admin@alerta.io,devops@alerta.io,admin@example.com
-      - ADMIN_PASSWORD=super-secret
-      - ADMIN_KEY=demo-key
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?set ADMIN_PASSWORD to a strong password}
+      - ADMIN_KEY=${ADMIN_KEY:-}  # optional; use a long random value
       - ADMIN_KEY_MAXAGE=86400
     restart: always
   db:
