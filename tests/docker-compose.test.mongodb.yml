@@ -19,7 +19,7 @@ services:
       - SECRET_KEY=super-secret
       - DATABASE_URL=mongodb://db:27017/monitoring
       - AUTH_REQUIRED=tRuE
-      - ADMIN_USERS=admin@alerta.io,devops@alerta.io # default password: alerta
+      - ADMIN_USERS=admin@alerta.io,devops@alerta.io
       - ADMIN_KEY=demo-key
       - ADMIN_KEY_MAXAGE=31536000 # 1 year in seconds
       - PLUGINS=reject,blackout,normalise,enhance

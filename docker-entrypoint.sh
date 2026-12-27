@@ -11,7 +11,6 @@ UWSGI_CONF_FILE=/app/uwsgi.ini
 SUPERVISORD_CONF_FILE=/app/supervisord.conf
 
 ADMIN_USER=${ADMIN_USERS%%,*}
-ADMIN_PASSWORD=${ADMIN_PASSWORD:-alerta}
 MAXAGE=${ADMIN_KEY_MAXAGE:-315360000}  # default=10 years
 
 # Generate minimal server config, if not supplied
@@ -26,8 +25,13 @@ fi
 
 # Init admin users and API keys
 if [ -n "${ADMIN_USERS}" ]; then
-  echo "# Create admin users."
-  alertad user --all --password "${ADMIN_PASSWORD}" || true
+  if [ -n "${ADMIN_PASSWORD}" ]; then
+    echo "# Create admin users."
+    alertad user --all --password "${ADMIN_PASSWORD}" || true
+  else
+    echo "# ADMIN_PASSWORD is not set; skipping creation of admin users." >&2
+    echo "# To log in with Basic Auth, set ADMIN_PASSWORD to a strong password and restart the container." >&2
+  fi
   echo "# Create admin API keys."
   alertad key --all
 
