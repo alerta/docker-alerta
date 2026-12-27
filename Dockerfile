@@ -11,6 +11,7 @@ ARG VERSION
 ENV SERVER_VERSION=${RELEASE}
 ENV CLIENT_VERSION=8.6.0
 ENV WEBUI_VERSION=8.8.0
+ARG WEBUI_SHA256=set-to-the-sha256-of-alerta-webui.tar.gz-at-release
 
 ENV NGINX_WORKER_PROCESSES=1
 ENV NGINX_WORKER_CONNECTIONS=1024
@@ -90,7 +91,10 @@ COPY plugins.txt /app/plugins.txt
 RUN /app/install-plugins.sh
 
 ADD https://github.com/alerta/alerta-webui/releases/download/v${WEBUI_VERSION}/alerta-webui.tar.gz /tmp/webui.tar.gz
-RUN tar zxvf /tmp/webui.tar.gz -C /tmp && \
+RUN if ! echo "${WEBUI_SHA256}  /tmp/webui.tar.gz" | sha256sum --strict -c -; then \
+      echo "Set WEBUI_SHA256 to the SHA-256 of alerta-webui.tar.gz v${WEBUI_VERSION}" >&2; exit 1; \
+    fi && \
+    tar zxvf /tmp/webui.tar.gz -C /tmp && \
     mv /tmp/dist /web
 
 ENV ALERTA_SVR_CONF_FILE /app/alertad.conf
