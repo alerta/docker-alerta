@@ -48,6 +48,13 @@ spec:
                   name: {{ template "alerta.fullname" . }}
                   key: alerta-api-key
               {{- end }}
+              {{- if .Values.postgresql.enabled }}
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ template "alerta.fullname" . }}
+                  key: database-url
+              {{- end }}
               {{- if .Values.alertaInstallPlugins }}
             - name: INSTALL_PLUGINS
               value: {{ .Values.alertaInstallPlugins | join "," }}
