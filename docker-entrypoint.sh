@@ -32,13 +32,14 @@ if [ -n "${ADMIN_USERS}" ]; then
     echo "# ADMIN_PASSWORD is not set; skipping creation of admin users." >&2
     echo "# To log in with Basic Auth, set ADMIN_PASSWORD to a strong password and restart the container." >&2
   fi
-  echo "# Create admin API keys."
-  alertad key --all
+  echo "# Create admin API keys. List them with 'alertad keys' inside the container."
+  alertad key --all >/dev/null
 
   # Create user-defined API key, if required
   if [ -n "${ADMIN_KEY}" ]; then
     echo "# Create user-defined admin API key."
-    alertad key --username "${ADMIN_USER}" --key "${ADMIN_KEY}" --duration "${MAXAGE}" || true
+    alertad key --username "${ADMIN_USER}" --key "${ADMIN_KEY}" --duration "${MAXAGE}" >/dev/null \
+      || echo "# Could not create the ADMIN_KEY API key." >&2
   fi
 fi
 
@@ -51,14 +52,17 @@ if [ ! -f "${ALERTA_CONF_FILE}" ]; then
     if grep -qE 'CUSTOMER_VIEWS.*=.*True' ${ALERTA_SVR_CONF_FILE};then
       HOUSEKEEPING_SCOPES="--scope admin:alerts ${HOUSEKEEPING_SCOPES}"
     fi
-    export API_KEY=$(alertad key \
+    if ! API_KEY=$(alertad key \
     --username "${ADMIN_USER}" \
     ${HOUSEKEEPING_SCOPES} \
     --duration "${MAXAGE}" \
-    --text "Housekeeping")
+    --text "Housekeeping"); then
+      API_KEY=
+      echo "# Could not create the housekeeping API key." >&2
+    fi
   fi
   echo "# Create client configuration file."
-  python3 -c "${JINJA2}" < ${ALERTA_CONF_FILE}.j2 >${ALERTA_CONF_FILE}
+  API_KEY="${API_KEY}" python3 -c "${JINJA2}" < ${ALERTA_CONF_FILE}.j2 >${ALERTA_CONF_FILE}
 fi
 
 # Generate supervisord config, if not supplied
@@ -103,4 +107,5 @@ echo
 echo 'Alerta init process complete; ready for start up.'
 echo
 
+unset ADMIN_PASSWORD ADMIN_KEY API_KEY
 exec "$@"
