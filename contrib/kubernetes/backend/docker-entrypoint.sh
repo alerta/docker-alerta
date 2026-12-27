@@ -1,5 +1,4 @@
 #!/bin/bash
-set -x
 
 RUN_ONCE=/app/.run_once
 
@@ -17,12 +16,16 @@ if [ ! -f "${RUN_ONCE}" ]; then
   
   # Init admin users and API keys
   if [ -n "${ADMIN_USERS}" ]; then
-    alertad user --password ${ADMIN_PASSWORD:-alerta} --all
-    alertad key --all
+    if [ -n "${ADMIN_PASSWORD}" ]; then
+      alertad user --password "${ADMIN_PASSWORD}" --all
+    else
+      echo "ADMIN_PASSWORD is not set; skipping creation of admin users." >&2
+    fi
+    alertad key --all >/dev/null
 
     # Create user-defined API key, if required
     if [ -n "${ADMIN_KEY}" ]; then
-      alertad key --username $(echo ${ADMIN_USERS} | cut -d, -f1)  --key ${ADMIN_KEY}
+      alertad key --username $(echo ${ADMIN_USERS} | cut -d, -f1)  --key "${ADMIN_KEY}" >/dev/null
     fi
   fi
 
