@@ -39,9 +39,6 @@ describe "api" do
       it "return 200" do
         expect(result.code).to eq(200)
       end
-      it "X-Forwarded-For header is set" do
-        expect(result.body).to include("X-Forwarded-For")
-      end
     end
     context "get healthcheck" do
       result = Client.get "#{GATEWAY_BASE_URL}/management/gtg"

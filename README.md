@@ -47,6 +47,12 @@ the `alerta-web` container specifically for Docker deployments:
 `HEARTBEAT_SEVERITY`
     - severity used to create alerts for stale heartbeats
 
+`NGINX_TRUSTED_PROXIES`
+    - comma-separated IP addresses or CIDR ranges of reverse proxies or load balancers in front of
+      the container. nginx takes the client address from `X-Forwarded-For` and the scheme from
+      `X-Forwarded-Proto` only for requests from these addresses; otherwise it passes on the address
+      and scheme it sees itself. default: none
+
 The following environment variables are supported by the Alerta
 API to ease deployment more generally:
 
@@ -61,6 +67,10 @@ API to ease deployment more generally:
 
 `SECRET_KEY`
     - a unique, randomly generated sequence of ASCII characters.
+
+`BASE_URL`
+    - public URL of the API (eg. `https://alerta.example.com/api`), used for absolute URLs in
+      API responses. Without it they are built from the request's `Host` header.
 
 `DATABASE_URL`
     - database connection URI string. Only MongoDB and Postgres allowed.
