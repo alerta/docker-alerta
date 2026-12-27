@@ -18,4 +18,4 @@ receivers:
     http_config:
       basic_auth: 
         username: admin@alerta.io
-        password: alerta
+        password: <admin-password>  # ADMIN_PASSWORD of the Alerta server

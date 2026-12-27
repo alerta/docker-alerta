@@ -34,10 +34,12 @@ The following environment variables are supported for configuring
 the `alerta-web` container specifically for Docker deployments:
 
 `ADMIN_PASSWORD`
-    - sets the password of all admins. Should be changed at first login. default: alerta
+    - sets the password of the `ADMIN_USERS` admins when their users are created (Basic Auth only).
+      Use a strong password. There is no default: if it is not set, no admin users are created.
 
 `ADMIN_KEY`
-    - sets an admin API key.
+    - sets an admin API key for the first user in `ADMIN_USERS`. Use a long random value,
+      eg. the output of `openssl rand -hex 32`.
 
 `ADMIN_KEY_MAXAGE`
     - sets the duration of the admin key (seconds) default: 10 years
@@ -204,8 +206,9 @@ Docker Compose
 --------------
 
 Use `docker-compose` to create and start Alerta and Postgres with
-one command:
+one command, after choosing a strong admin password:
 
+    $ export ADMIN_PASSWORD='<strong-password>'
     $ docker-compose up
 
 **Example Docker Compose File**
@@ -223,8 +226,8 @@ services:
       - DEBUG=1  # remove this line to turn DEBUG off
       - DATABASE_URL=postgres://postgres:postgres@db:5432/monitoring
       - AUTH_REQUIRED=True
-      - ADMIN_USERS=admin@alerta.io,devops@alerta.io #default password: alerta
-      - ADMIN_KEY=demo-key
+      - ADMIN_USERS=admin@alerta.io,devops@alerta.io
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?set ADMIN_PASSWORD to a strong password}
       - PLUGINS=reject,blackout,normalise,enhance
     restart: always
   db:

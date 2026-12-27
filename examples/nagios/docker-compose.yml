@@ -12,8 +12,8 @@ services:
       - DATABASE_URL=mongodb://db:27017/monitoring
       - AUTH_REQUIRED=True
       - ADMIN_USERS=admin@alerta.io,devops@alerta.io
-      - ADMIN_PASSWORD=password
-      - ADMIN_KEY=demo-key
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?set ADMIN_PASSWORD to a strong password}
+      - ADMIN_KEY=${ADMIN_KEY:-}  # optional; use a long random value
       - TRACKING_ID=UA-44644195-6
       - PLUGINS=reject,heartbeat,blackout,normalise,enhance
     restart: always

@@ -17,7 +17,8 @@ services:
       - DATABASE_URL=postgres://postgres:postgres@db:5432/mom1
       - AUTH_REQUIRED=True
       - ADMIN_USERS=admin@alerta.io,devops@alerta.io
-      - ADMIN_KEY=demo-key  # assigned to first user in ADMIN_USERS
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?set ADMIN_PASSWORD to a strong password}
+      - ADMIN_KEY=${ADMIN_KEY:-}  # optional; use a long random value
     networks:
       net:
         aliases:
@@ -40,7 +41,8 @@ services:
       - DATABASE_URL=postgres://postgres:postgres@db:5432/mom2
       - AUTH_REQUIRED=True
       - ADMIN_USERS=admin@alerta.io,devops@alerta.io
-      - ADMIN_KEY=demo-key  # assigned to first user in ADMIN_USERS
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?set ADMIN_PASSWORD to a strong password}
+      - ADMIN_KEY=${ADMIN_KEY:-}  # optional; use a long random value
     networks:
       net:
         aliases:
@@ -63,7 +65,8 @@ services:
       - DATABASE_URL=postgres://postgres:postgres@db:5432/mlm1
       - AUTH_REQUIRED=True
       - ADMIN_USERS=admin@alerta.io,devops@alerta.io
-      - ADMIN_KEY=demo-key  # assigned to first user in ADMIN_USERS
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?set ADMIN_PASSWORD to a strong password}
+      - ADMIN_KEY=${ADMIN_KEY:-}  # optional; use a long random value
     networks:
       net:
         aliases:
@@ -86,7 +89,8 @@ services:
       - DATABASE_URL=postgres://postgres:postgres@db:5432/mlm2
       - AUTH_REQUIRED=True
       - ADMIN_USERS=admin@alerta.io,devops@alerta.io
-      - ADMIN_KEY=demo-key  # assigned to first user in ADMIN_USERS
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?set ADMIN_PASSWORD to a strong password}
+      - ADMIN_KEY=${ADMIN_KEY:-}  # optional; use a long random value
     networks:
       net:
         aliases:
