@@ -15,13 +15,13 @@ services:
 
       # Azure (Common)
       - AZURE_TENANT=common
-      - OAUTH2_CLIENT_ID=00bb046a-36d9-4411-b93a-2f10fb35f0b5
-      - OAUTH2_CLIENT_SECRET=7GWBR~bYQT0d5MG9Rfs_Ca9-r2YB.6nSG-
+      - OAUTH2_CLIENT_ID=${OAUTH2_CLIENT_ID:?set OAUTH2_CLIENT_ID}
+      - OAUTH2_CLIENT_SECRET=${OAUTH2_CLIENT_SECRET:?set OAUTH2_CLIENT_SECRET}
 
       # Azure (Tenant ID)
-      # - AZURE_TENANT=f24341ef-7a6f-4cff-abb7-99a11ab11127
-      # - OAUTH2_CLIENT_ID=38ba6223-a887-43e2-9f7d-8d539df55f67
-      # - OAUTH2_CLIENT_SECRET=/FZ.Sp?-5J4Wt8EdJr1ZWPBz1:t5wYY6
+      # - AZURE_TENANT=<tenant-id>
+      # - OAUTH2_CLIENT_ID=<client-id>
+      # - OAUTH2_CLIENT_SECRET=<client-secret>
 
       - ALLOWED_EMAIL_DOMAINS=gmail.com
       - ADMIN_USERS=nfsatterly@gmail.com
